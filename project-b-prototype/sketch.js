@@ -297,6 +297,7 @@ function draw() {
     fill(100, 90, 80);
     noStroke();
 
+    textFont("Indie Flower");
     textAlign(CENTER, CENTER);
     textSize(25);
 
@@ -342,6 +343,7 @@ function displayStageName() {
   fill(100, 90, 80);
   noStroke();
 
+  textFont("Indie Flower");
   textAlign(LEFT, TOP);
   textSize(22);
 
@@ -473,9 +475,10 @@ class Bubble {
       this.displayRad * 0.25
     );
 
-    // Text in the center of the enlarged bubble
+    // Text in the center of the bubble
     if (this.isPopped == true) {
       fill(30);
+      textFont("Indie Flower");
       textAlign(CENTER, CENTER);
       textSize(13);
       textLeading(16);
@@ -560,6 +563,7 @@ function displayNextArrow() {
 
   fill(80);
   noStroke();
+  textFont("Indie Flower");
   textAlign(CENTER, CENTER);
   textSize(35);
   text("→", 930, 65);
@@ -573,6 +577,7 @@ function displayEndingText() {
 
   fill(80);
   noStroke();
+  textFont("Indie Flower");
   textAlign(CENTER);
   textSize(23);
 

@@ -30,11 +30,6 @@ let fadeAlpha = 0;
 let cloudVisible = false;
 let cloudAppearFrame = 0;
 
-function preload() {
-  bubbleSound = loadSound("assets/bubble.mp3");
-  trashSound = loadSound("assets/trash.mp3");
-}
-
 let stageBlueWorries = [
   // Stage 1: Childhood
   [
@@ -187,8 +182,13 @@ let stageRedWorries = [
   ],
 ];
 
-function setup() {
+
+async function setup() {
   createCanvas(1000, 600);
+
+  // Load sound files
+  bubbleSound = await loadSound("assets/bubble.mp3");
+  trashSound = await loadSound("assets/trash.mp3");
 
   bubbleColors = [
     color(100, 170, 240),
@@ -210,6 +210,7 @@ function setup() {
 
   stageStartFrame = frameCount;
 }
+
 
 function draw() {
   // Background transition
@@ -475,7 +476,7 @@ class Bubble {
       this.displayRad * 0.25
     );
 
-    // Text in the center of the bubble
+    // Text in the center of the enlarged bubble
     if (this.isPopped == true) {
       fill(30);
       textFont("Indie Flower");
@@ -563,8 +564,8 @@ function displayNextArrow() {
 
   fill(80);
   noStroke();
-  textFont("Indie Flower");
   textAlign(CENTER, CENTER);
+  textFont("Indie Flower");
   textSize(35);
   text("→", 930, 65);
 
@@ -874,6 +875,7 @@ class Child {
 
     fill(120, 110, 130);
     noStroke();
+    textFont("Indie Flower");
     textAlign(CENTER, CENTER);
     textSize(22);
 
